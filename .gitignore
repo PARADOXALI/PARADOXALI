@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Experiment outputs & data
+stage0_results/
+*.npz
+*.jsonl
+!docs/**/*.jsonl
+wandb/
+
+# Models & caches
+models/
+.cache/
+*.gguf
+*.safetensors
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
