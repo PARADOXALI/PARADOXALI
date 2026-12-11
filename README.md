@@ -6,7 +6,7 @@
 ![Rule Zero](https://img.shields.io/badge/Rule%20Zero-enforced-critical)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
-![Made with](https://img.shields.io/badge/runs%20on-WSL2%20%2B%20consumer%20GPUs-9cf)
+![Runs on](https://img.shields.io/badge/runs%20on-Apple%20Silicon%20Mac%20%7C%20WSL2%20%2B%20consumer%20GPUs-9cf)
 
 ---
 
@@ -52,10 +52,10 @@ flowchart LR
 
 The engine is a ladder: **probe** (cheap, strong baseline) → **EigenScore** (multi-sample consistency) → **QSLP** (Bures-Wasserstein state geometry — the research bet). Each rung must out-score the one below to earn its place.
 
-## Quickstart (one GPU laptop, WSL2 works)
+## Quickstart (Apple Silicon Mac, or one GPU laptop with WSL2)
 
 ```bash
-git clone https://github.com/PARADOXALI/PARADOXALI.git
+git clone https://github.com/PARADOXALI/paradoxali.git
 cd paradoxali
 python3 -m venv .venv && source .venv/bin/activate
 pip install torch transformers datasets scikit-learn accelerate tqdm
@@ -68,6 +68,8 @@ python stage0_trust.py --k-samples 5
 ```
 
 Output: an AUROC scoreboard + saved hidden states (`stage0_results/`) reusable for every later experiment.
+
+**Apple Silicon (M-series):** PyTorch's MPS backend runs the model on the Mac GPU. The harness's device fallback (`cuda → mps → cpu`) is tracked in issue #2; the step-by-step Mac runbook is [`docs/HANDOFF-CHATGPT-QUARK-DEC10.md`](docs/HANDOFF-CHATGPT-QUARK-DEC10.md).
 
 ## Roadmap
 
@@ -84,6 +86,14 @@ Output: an AUROC scoreboard + saved hidden states (`stage0_results/`) reusable f
 
 - [`docs/QSLP-v4.2-spec.md`](docs/QSLP-v4.2-spec.md) — the engine spec: exact equations, numerical-stability checklist, complexity budgets, and a five-perspective critique of every section
 - [`docs/DAY1-RUNBOOK.md`](docs/DAY1-RUNBOOK.md) — zero-to-scoreboard on Windows/WSL2
+- [`docs/HANDOFF-CHATGPT-QUARK-DEC10.md`](docs/HANDOFF-CHATGPT-QUARK-DEC10.md) — zero-to-scoreboard on an Apple Silicon Mac (current open job)
+- [`docs/EXEC-001-stage0.md`](docs/EXEC-001-stage0.md) — Stage 0 execution order and definition of done
+- [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md) — briefing for any AI agent touching this repo (Rule Zero applies to AIs too)
+- [`docs/FLEET.md`](docs/FLEET.md) — who does what: machines and AI roles
+- [`docs/WORKING-RULES.md`](docs/WORKING-RULES.md) — how the owner works: one step at a time, never assume a step worked
+- [`docs/ZERO.md`](docs/ZERO.md) · [`docs/ZERO-IDENTITY.md`](docs/ZERO-IDENTITY.md) · [`docs/ZERO-FAMILY-WORKFLOWS.md`](docs/ZERO-FAMILY-WORKFLOWS.md) — the planned agent on top of the trust layer (not built)
+- [`docs/COUNCIL-AND-ZERO-EXPLAINED.md`](docs/COUNCIL-AND-ZERO-EXPLAINED.md) · [`docs/AI-TEAM-WORKFLOWS.md`](docs/AI-TEAM-WORKFLOWS.md) · [`docs/TAKEOFF.md`](docs/TAKEOFF.md) · [`docs/ISSUES.md`](docs/ISSUES.md) · [`docs/GITHUB-SETUP-GUIDE.md`](docs/GITHUB-SETUP-GUIDE.md)
+- [`ISSUES-LOG.md`](ISSUES-LOG.md) — one line per real problem hit on the way to the scoreboard
 
 ## Philosophy
 
