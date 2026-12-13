@@ -50,6 +50,13 @@ All commands run in **Terminal** on Quark. Each line below = one message from Ch
    `cd ~/PARADOXALI-LAB && git clone https://github.com/PARADOXALI/paradoxali PARADOXALI && cd PARADOXALI && ls`
    Pass = `stage0_trust.py` is in the list. (If `git` asks to install Command Line Tools → accept, wait, run again.)
 
+5b. **Open the 3 GitHub issues** (Codex, once, from Quark — Claude cannot reach the GitHub API from its workspace)
+   `brew install gh` (if missing) → `gh auth login` (browser, sign in as PARADOXALI) → then:
+   `gh issue create -R PARADOXALI/paradoxali -t "Stage 0: mini-run on Quark (100 Q) → first AUROC scoreboard" -b "The one open job. Machine: Quark (MacBook Pro M4 Pro, MPS). Runbook: docs/HANDOFF-CHATGPT-QUARK-DEC10.md, 8 steps, one per message. Depends on #2. Command: caffeinate -i env PYTORCH_ENABLE_MPS_FALLBACK=1 python stage0_trust.py --k-samples 5. Deliverable: scoreboard as a comment here + stage0_results/ on branch stage0-run-1 -> PR. Done when Claude has audited it. Bad numbers are still results."`
+   `gh issue create -R PARADOXALI/paradoxali -t "stage0_trust.py: device fallback cuda → mps → cpu" -b "Environment-only patch, exact diff in docs/HANDOFF-CHATGPT-QUARK-DEC10.md §4. Codex: branch quark-mps -> PR. No other change to the file. Alexander merges."`
+   `gh issue create -R PARADOXALI/paradoxali -t "Spec errata → v4.3 (after scoreboard #1)" -b "Known: §1 BW midpoint mislabeled 'M # S'; harness vs spec mid-layer index off by one; Ollama exposes no hidden states (observer-model route). Claude writes v4.3 only after #1 has a scoreboard. Do not touch before."`
+   Pass = three issue URLs printed. (If `gh` is a hassle: Alexander pastes the same three in the GitHub app. Not a blocker either way.)
+
 6. **Device patch** — Codex: `git checkout -b quark-mps`, apply §4 exactly, commit, open a **PR** titled `Stage 0: device fallback cuda → mps → cpu`. Alexander reviews the diff and merges. **Never push to main.** Nothing else in the file changes.
 
 7. **Run Stage 0**
