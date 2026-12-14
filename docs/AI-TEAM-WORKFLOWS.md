@@ -19,7 +19,7 @@ COPILOT auto-reviews (passive) → CLAUDE audits (via PR link)   ← cross-vendo
 Alexander merges  →  COWORK formats results/docs
    ▲
 GEMINI reads papers & checks math (on request)      ← librarian
-ANTIGRAVITY verifies UI on camera (Phase 2)         ← test pilot
+CODEX + Playwright verify UI on camera (Phase 2)   ← test pilot
 ```
 
 **Routing rule:** Alexander carries messages between agents *only* when the repo can't. Anything that can be a PR, issue, or file in the repo — goes through the repo.
@@ -79,14 +79,16 @@ ANTIGRAVITY verifies UI on camera (Phase 2)         ← test pilot
 | **Output** | Short review memo → Alexander → (paste to) Claude |
 | **Never** | Writes project code |
 
-## ANTIGRAVITY — Test Pilot (Phase 2 only)
+## TEST PILOT (Phase 2 only) — Codex + Playwright, reviewed by Claude
 
 | | |
 |---|---|
 | **Trigger** | After the trust filter exists: "verify the badge" |
-| **Does** | Installs/launches the demo · drives the browser · screenshots + records the 🟢🟡🔴 |
-| **Output** | Recording + pass/fail report · demo footage for README |
+| **Does** | Codex writes a Playwright script that opens the chat, sends fixed questions, screenshots the 🟢🟡🔴 badge; Claude reviews the screenshots against the scoreboard |
+| **Output** | Screenshots + pass/fail report in the PR · demo footage for README |
 | **Never** | Runs before a passing scoreboard |
+
+*(Antigravity held this seat until 14 Dec 2026; retired by council — same job, fewer tools.)*
 
 ## COWORK — Office
 

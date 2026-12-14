@@ -19,7 +19,7 @@
 ## 2. Out of Scope (this cycle)
 
 - All non-Quantum machines (Singularity, Paradox, Nexus, Entropy, NUC)
-- All secondary tooling (Docker, Tailscale, Intune, Antigravity, Gemini, Copilot, Cowork)
+- All secondary tooling (Docker, Tailscale, Intune, Gemini, Copilot, Cowork)
 - Phase 2 items (UI filter, demo, fleet networking)
 
 No exceptions during this cycle. Scope changes require a completed Stage 0.

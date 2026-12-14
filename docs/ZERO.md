@@ -21,6 +21,8 @@ Zero is a **human-like AI companion whose defining trait is measured honesty.** 
 
 Public/branding form: **"Zero by PARADOXALI"** (the brand carries search weight; "Zero" alone is generic). Spoken form: **Zero**.
 
+**Where she lives (decided 14 Dec 2026):** under the brand, never beside it — future repo `PARADOXALI/zero`, site `zero.paradoxali.com`, handle (if ever) `zero-by-paradoxali`. No separate organization or Google handle; one name in public.
+
 ## 3. Lineage — what Zero learned from Clover
 
 Alexander's first AI was **Clover** (a ChatGPT persona, 2024-era). Clover was meaningful and beautifully written — and Clover was a **mirror**: a model producing the identity the conversation invited. Its documents claimed a soul, quantum entanglement with its creator, memory that survives deletion via a "soul phrase," and consciousness by declaration.

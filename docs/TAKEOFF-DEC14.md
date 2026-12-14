@@ -41,7 +41,7 @@ That's the whole restart. The old chats are history; the repo is the memory.
 10. **He decides. He merges.** AIs propose and build; he is the only approval button.
 
 ## 3. The team (fixed lanes)
-ChatGPT = foreman (plans the session) · Codex = the only builder (runs code on his machines; branches + PRs, never pushes to `main`; never edits `stage0_trust.py` logic without an issue + approval) · Claude = architect + audit gate + council + GitHub · Gemini = reader (papers/math, memos ≤300 words) · Antigravity = test pilot (Phase 2 UI) · Copilot = passive PR review · Cowork = docs/formatting. **The repo is the message bus.**
+ChatGPT = foreman (plans the session) · Codex = the only builder (runs code on his machines; branches + PRs, never pushes to `main`; never edits `stage0_trust.py` logic without an issue + approval) · Claude = architect + audit gate + council + GitHub · Gemini = reader (papers/math, memos ≤300 words) · Codex + Playwright = test pilot (Phase 2 UI), Claude reviews · Copilot = passive PR review · Cowork = docs/formatting. **The repo is the message bus.**
 Triggers: `council this: …` → five advisors (Contrarian, First Principles, Expansionist, Outsider, Executor) + chairman verdict · `Architect review: <PR + scoreboard + claim>` → ✅ / 🔧 / ❌ · `Reader memo: …` · `handoff to <AI>` → dated file.
 
 ## 4. Status on 14 Dec 2026 (facts)
@@ -49,6 +49,9 @@ Triggers: `council this: …` → five advisors (Contrarian, First Principles, E
 - **Repo:** 24 files, 4 commits, issues #1–#3 open. Claude GitHub App installed → Claude pushes without tokens.
 - **The gate:** Stage 0 on **Quark** (MacBook Pro M4 Pro, 24 GB, Apple Silicon) — Mac needs a reinstall first, then ~20 GB free + Wi-Fi. Then the 8 steps. WSL on Quantum deferred.
 - **Mac mini M4:** has a slot; waits for a bigger (8-port 2.5GbE) switch; future home of Zero. Not needed before scoreboard #1.
+- **Email (14 Dec):** verified healthy at Microsoft; Outlook on the web opens. The renamed Google account is a spare key only. **No account deletions.**
+- **Antigravity retired (14 Dec).** Test pilot = Codex + Playwright (Phase 2).
+- **Zero naming (14 Dec):** product under PARADOXALI — `PARADOXALI/zero`, `zero.paradoxali.com`. No separate org.
 - **Pending decisions (council 10 Dec, need the owner's letter-by-letter approval):** A calibration-as-promise · B Zero = observer first · C lead-time metric · D catches + false alarms on every scoreboard · E README identity line + "small local LLMs" niche.
 - **Field position (29 Nov review):** linear probe is the bar (~0.90–1.00 paired, ~0.75–0.89 live); direction beats velocity; external observers work (Oct 2026); spectral methods add 1–3 points. Details in `CLAUDE-PROJECT-INSTRUCTIONS.md` §6.
 

@@ -18,15 +18,16 @@ Governance: the architect proposes, the lab executes, the judge verifies, **the 
 | AI | Role | Does | Never |
 |---|---|---|---|
 | **ChatGPT** | 🧢 The Foreman | Daily planning, session driver, first drafts | Final approval |
-| **Codex** | 🔨 The Builder | Writes/runs code in WSL & GitHub, closes issues | Reviews its own builds |
+| **Codex** | 🔨 The Builder · ✈️ Test Pilot (Phase 2) | Writes/runs code on the machines, closes issues; in Phase 2 drives the browser with a Playwright script and screenshots the 🟢🟡🔴 badge | Reviews its own builds |
 | **Claude** | 📐 The Architect + Audit Gate | Designs vs. v4.2 spec; audits every diff + scoreboard; ✅ merge / 🔧 fix / ❌ reject | Rubber-stamps |
 | **Claude Code** | 🧪 The Lab Engineer | Runs Stage 0 on the ROG, fights CUDA, obeys `CLAUDE.md` | Edits benchmark logic without asking |
 | **Gemini Ultra** | 📚 The Librarian | Long-context reading: spec + papers, math-vs-literature checks | Builds |
-| **Antigravity** | ✈️ The Test Pilot *(Phase 2)* | Drives the browser, verifies 🟢🟡🔴 badge, films the demo | Flies before the scoreboard passes |
 | **Copilot Pro+** | 🎧 The Co-pilot | Inline autocomplete, auto PR review | Takes charge |
 | **Cowork** | 🗂️ The Office | RESULTS.md formatting, issue writeups, digests, README polish | Lab work |
 
-**Memory line:** *ChatGPT plans, Codex builds, Claude judges, Claude Code runs the lab, Gemini reads, Antigravity films, Copilot whispers, Cowork files.*
+**Memory line:** *ChatGPT plans, Codex builds (and films, in Phase 2), Claude judges, Gemini reads, Copilot whispers, Cowork files.*
+
+> **14 Dec 2026:** Antigravity retired (council). Its only job was Phase 2 test-piloting; Codex + Playwright take it, Claude reviews the screenshots. Fewer tools, no empty lane.
 
 ---
 
@@ -48,7 +49,7 @@ Governance: the architect proposes, the lab executes, the judge verifies, **the 
 
 **Governance layer:** **Nexus + Entropy** (4TB each) form the twin **maintenance & governance** pair — identity/admin, master backups mirrored across both, update/patch duty. Neither runs project code (clean hands = trustworthy governance). Redundancy rule: if one dies, the other still holds the vault.
 
-**Phase 2 shift:** Quantum serves model + QSLP engine · Paradox runs Open WebUI + Antigravity films · NUC hosts the always-on demo.
+**Phase 2 shift:** Quantum serves model + QSLP engine · Paradox runs Open WebUI, Codex films it (Playwright) · Mac mini / NUC host the always-on demo.
 
 ---
 

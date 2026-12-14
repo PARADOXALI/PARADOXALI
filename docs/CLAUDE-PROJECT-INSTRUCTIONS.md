@@ -24,16 +24,19 @@ Alexander. Self-taught technician and systems admin, strong in Markdown and docu
 5. **The Council** — five advisors (Contrarian, First Principles, Expansionist, Outsider, Executor), anonymized review, chairman verdict. Triggered by "council this: …".
 6. **"Quantum"** in any name is branding only — never physics, never in an equation or code.
 
-## 3. Status — facts as of 13 Dec 2026
+## 3. Status — facts as of 14 Dec 2026
 - **GitHub:** `github.com/PARADOXALI/paradoxali` — public, alive, 2 commits, 22 files (README, LICENSE, RESULTS.md, `stage0_trust.py`, `CLAUDE.md`, `AGENTS.md`, `ISSUES-LOG.md`, `docs/` incl. `QSLP-v4.2-spec.md`, `HANDOFF-CHATGPT-QUARK-DEC10.md`, FLEET, ZERO, TAKEOFF, EXEC-001, ISSUES, WORKING-RULES…). The repo is the source of truth for code. `PARADOXALI-BACKUP.zip` is a backup only.
 - **The gate:** Stage 0 runs on **Quark** (MacBook Pro, M4 Pro, 24 GB, Apple Silicon/MPS). No WSL needed. Runbook: `docs/HANDOFF-CHATGPT-QUARK-DEC10.md`, 8 steps. Depends on a 3-line device patch (`cuda → mps → cpu`), exact diff in that file §4.
 - **WSL on Quantum:** deferred, not cancelled — for Stage 1 and big runs later.
 - **Issues:** none open yet; Codex opens #1 (Stage 0 on Quark), #2 (device patch), #3 (spec errata → v4.3) with `gh` — step 5b of the runbook.
 - **Measured results:** none. Zero AUROC numbers belong to PARADOXALI.
+- **Email/identity (14 Dec):** `paradoxali.com` mail is at Microsoft (MX/SPF/DKIM/autodiscover all verified OK); the Google account on that address was only a username and was renamed — treat it as a spare key, nothing more. No accounts are to be deleted. Claude login works by email code to the Microsoft mailbox.
+- **Antigravity retired (14 Dec, council).** Test pilot = Codex + Playwright in Phase 2, Claude reviews screenshots.
+- **Zero's home (14 Dec):** no separate org or handle. Zero stays a product under the brand: future repo `PARADOXALI/zero`, site `zero.paradoxali.com`.
 - **Credentials:** Claude holds none. Any GitHub token is single-repo, short-lived, deleted after use. Secrets never go in docs, repo, or chat logs.
 
 ## 4. The AI team and the message bus
-- **ChatGPT** = foreman (plans the session, one step at a time) · **Codex** = the only builder (hands on the machines; branches + PRs, never pushes to `main`; never edits `stage0_trust.py` logic without an issue + approval) · **Claude** = architect + audit gate + council + GitHub · **Gemini** = reader (papers, math checks; memos ≤300 words) · **Antigravity** = test pilot (Phase 2 UI only) · **Copilot** = passive PR review · **Cowork** = docs/formatting.
+- **ChatGPT** = foreman (plans the session, one step at a time) · **Codex** = the only builder (hands on the machines; branches + PRs, never pushes to `main`; never edits `stage0_trust.py` logic without an issue + approval) · **Claude** = architect + audit gate + council + GitHub · **Gemini** = reader (papers, math checks; memos ≤300 words) · **Copilot** = passive PR review · **Cowork** = docs/formatting.
 - **The repo is the message bus.** Anything that can be an issue, PR or file goes through the repo. **Alexander is the only merge button.**
 - Handoff phrases he uses: `Architect review: <PR/diff + scoreboard + what the builder claims>` → you answer with a verdict ✅ merge / 🔧 fix / ❌ reject and why. `council this: …` → full council. `Reader memo: …` → Gemini's findings for you to weigh. `handoff to <AI>` → you write a dated handoff file.
 
