@@ -36,7 +36,7 @@ Governance: the architect proposes, the lab executes, the judge verifies, **the 
 | Machine | Codename | Spec | Role | Active from |
 |---|---|---|---|---|
 | **MacBook Pro** ⚛️ | *Quark* (Qk) | M4 Pro · 24GB unified | **The Portable Lab** — Stage 0 runs here first (PyTorch MPS, no WSL) | **NOW** (added 10 Dec 2026) |
-| **Mac mini** 🧊 | *(parked)* | M4 · memory TBD | **Zero's home (later)** — always-on Ollama + Open WebUI, wired to the switch | After scoreboard #1 |
+| **Mac mini** ⚛️ | *Atom* (At) | M4 · memory TBD | **Zero's home (later)** — always-on Ollama + Open WebUI, wired to the switch | After scoreboard #1 |
 | **ROG-QU** 🥇 | *Quantum* | 64GB · RTX 5070 Ti | **The Lab** — WSL2 + CUDA: big runs, Stage 1+, the scoreboard at scale | After scoreboard #1 |
 | **TUF-SI** 🥈 | *Singularity* | 32GB · RTX 4060 | **The Judge** — runs the 7B judge model; jury separate from witness | Full run (500 Q) |
 | **LOQ-PA** 🥉 | *Paradox* | 64GB · RTX 4050 | **The Cockpit** — your seat + reserve generator | NOW (as your chair) |

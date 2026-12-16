@@ -48,7 +48,7 @@ Triggers: `council this: …` → five advisors (Contrarian, First Principles, E
 - **Project:** THEORY. **Zero runs. Zero measured results.** Spec v4.2 is current; no v4.3 exists.
 - **Repo:** 24 files, 4 commits, issues #1–#3 open. Claude GitHub App installed → Claude pushes without tokens.
 - **The gate:** Stage 0 on **Quark** (MacBook Pro M4 Pro, 24 GB, Apple Silicon) — Mac needs a reinstall first, then ~20 GB free + Wi-Fi. Then the 8 steps. WSL on Quantum deferred.
-- **Mac mini M4:** has a slot; waits for a bigger (8-port 2.5GbE) switch; future home of Zero. Not needed before scoreboard #1.
+- **Mac mini M4 = Atom (named 16 Dec):** has a slot; waits for a bigger (8-port 2.5GbE) switch; future home of Zero. Not needed before scoreboard #1.
 - **Email (14 Dec):** verified healthy at Microsoft; Outlook on the web opens. The renamed Google account is a spare key only. **No account deletions.**
 - **Antigravity retired (14 Dec).** Test pilot = Codex + Playwright (Phase 2).
 - **Zero naming (14 Dec):** product under PARADOXALI — `PARADOXALI/zero`, `zero.paradoxali.com`. No separate org.
