@@ -18,6 +18,7 @@ One line per decision that changed the plan. Newest at the bottom. If it isn't h
 | 2026-12-14 | Email verified healthy at Microsoft; Google account = spare key; **no account deletions**. | ISSUES-LOG.md |
 | 2026-12-14 | **Antigravity retired.** Test pilot = Codex + Playwright (Phase 2), Claude reviews. | docs/FLEET.md, docs/AI-TEAM-WORKFLOWS.md |
 | 2026-12-14 | **Zero lives under the brand**: `PARADOXALI/zero`, `zero.paradoxali.com`. No separate org. | docs/ZERO.md |
-| 2026-12-16 | Mac mini named **Atom** (At). Quark = Stage 0 lab (Codex builds), Atom = Zero's server (builder chosen when its day comes). One builder per machine. | docs/FLEET.md |
+| 2026-12-16 | Mac mini named **Atom** (At). Quark = Stage 0 lab, Atom = Zero's server. One builder per machine. | docs/FLEET.md |
+| 2026-12-16 | **No builder bake-off. Codex is the builder on every machine** (Quark now, Atom later). Antigravity stays retired. Claude + Codex work through the repo: issue → branch → PR → Claude review → owner merges. | docs/AI-TEAM-WORKFLOWS.md |
 
 **Still the one open job:** Stage 0 on Quark → scoreboard #1 → Architect review. 🌊
