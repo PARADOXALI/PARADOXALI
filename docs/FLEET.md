@@ -41,13 +41,12 @@ Governance: the architect proposes, the lab executes, the judge verifies, **the 
 | **TUF-SI** 🥈 | *Singularity* | 32GB · RTX 4060 | **The Judge** — runs the 7B judge model; jury separate from witness | Full run (500 Q) |
 | **LOQ-PA** 🥉 | *Paradox* | 64GB · RTX 4050 | **The Cockpit** — your seat + reserve generator | NOW (as your chair) |
 | **Vivobook-NEX** 🎛️ | *Nexus* | Intune/Entra · **4TB NVMe** | **Command · Identity · Governance** — fleet admin, device management, tenant boss, master backup vault + maintenance hub. Keeps project code OFF itself (clean hands) | NOW (as admin) |
-| **Entropy** 🔧 | *Entropy* | **4TB NVMe** | **Governance & Maintenance #2** — Nexus's backup twin: mirrors the vault, runs maintenance/updates, reserve generator via Tailscale | When ready |
 | **NUC 15 Plus** 🧠 | *(1 of up to 7)* | Ultra 9 · 64GB · Hailo-8 · Samsung NVMe | **The Manager** — task queue, model/dataset cache for the whole fleet, results archive, always-on dashboard. (Hailo-8 = future vision side-quests, NOT LLM work) | Soon — start with the strongest one |
 | **Corsair 9000D build** 🏭 | *"the huge guy"* | Desktop, PCIe GPU(s) | **The Heavy Lab** — first desktop compute node; graduates the fleet beyond laptops | April |
 
-**Memory line:** *Quantum works, Singularity judges, Paradox is your seat, Nexus & Entropy govern + guard the vault, the NUC bosses, the huge guy lands in April.*
+**Memory line:** *Quantum works, Singularity judges, Paradox is your seat, Nexus governs + the OneDrive vault guards, the NUC bosses, the huge guy lands in April.*
 
-**Governance layer:** **Nexus + Entropy** (4TB each) form the twin **maintenance & governance** pair — identity/admin, master backups mirrored across both, update/patch duty. Neither runs project code (clean hands = trustworthy governance). Redundancy rule: if one dies, the other still holds the vault.
+**Governance layer:** **Nexus** (4TB) is the governance machine — identity/admin, Intune, master backups mirrored to the **OneDrive vault**. It runs no project code (clean hands = trustworthy governance). *Entropy left the fleet on 19 Dec 2026 (given to family); the vault's redundancy is OneDrive, not a second PC.*
 
 **Phase 2 shift:** Quantum serves model + QSLP engine · Paradox runs Open WebUI, Codex films it (Playwright) · Mac mini / NUC host the always-on demo.
 

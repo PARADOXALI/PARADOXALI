@@ -24,4 +24,6 @@ One line per decision that changed the plan. Newest at the bottom. If it isn't h
 | 2026-12-19 | **Tool diet:** Slack dropped (the repo is the notice board); GitHub Pro and Copilot Pro+ dropped (public repo needs neither; Claude reviews PRs). Team = ChatGPT · Codex · Claude · Gemini. | docs/FLEET.md, docs/AI-TEAM-WORKFLOWS.md |
 | 2026-12-19 | **Pace rule:** nothing is due; one side quest per week, max; stop when it stops being interesting. The repo is the memory, so pausing costs nothing. | docs/WORKING-RULES.md |
 
+| 2026-12-19 | **Entropy leaves the fleet** (given to family). Nexus governs alone; vault redundancy = OneDrive. Retire from Intune/Entra and reset before handover. | docs/FLEET.md |
+
 **Still the one open job:** Stage 0 on Quark → scoreboard #1 → Architect review. 🌊

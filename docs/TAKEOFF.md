@@ -36,7 +36,6 @@ Alexander — self-taught software & hardware architect. Owner of the PARADOXALI
 | TUF-SI "Singularity" | 32GB, RTX 4060 | Judge model (later, 500-question run) |
 | LOQ-PA "Paradox" | 64GB, RTX 4050 | Alexander's seat / reserve |
 | Vivobook-NEX "Nexus" | Intune admin | Governance only — NO project code on it |
-| Entropy | 4TB, ready soon | Backup/governance twin (later) |
 | NUC 15 Plus | Ultra 9, 64GB | Manager/queue/cache (later) |
 
 Environment: **Windows + WSL2 (Ubuntu)**, consumer NVIDIA GPUs. Fleet networking: **Tailscale** (not Docker). Docker: benched until Phase 2 (demo hosting on the NUC).
