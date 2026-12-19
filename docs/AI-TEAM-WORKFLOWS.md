@@ -14,7 +14,7 @@ CHATGPT plans the session, CODEX builds it          ← hands
    ▼
 Codex opens a PR on the repo
    ▼
-COPILOT auto-reviews (passive) → CLAUDE audits (via PR link)   ← cross-vendor gate
+CLAUDE audits the PR (reads the diff in the repo)             ← cross-vendor gate
    ▼
 Alexander merges  →  COWORK formats results/docs
    ▲
@@ -56,18 +56,12 @@ CODEX + Playwright verify UI on camera (Phase 2)   ← test pilot
 | **Inputs** | The repo · `AGENTS.md` · `TAKEOFF.md` · the task |
 | **Does** | Installs · runs `stage0_trust.py` · fixes environment errors · implements features · opens PRs |
 | **Output** | PRs (never direct pushes to main) · scoreboard output · closed issues |
-| **Hands off to** | Copilot (auto-review) → Claude (audit) |
+| **Hands off to** | Claude (audit, in the PR) |
 | **Never** | Edits `stage0_trust.py` logic without asking · builds on unmeasured scores |
 
-## COPILOT PRO+ — Passive Co-pilot
+## COPILOT — optional (free tier)
 
-| | |
-|---|---|
-| **Trigger** | Automatic: every PR · every keystroke in the IDE |
-| **Does** | Inline autocomplete · automatic PR review comments |
-| **Output** | Review comments on the PR |
-| **Hands off to** | Claude sees its comments when auditing the same PR |
-| **Never** | Merges · decides |
+Inline autocomplete in an editor, if the owner wants it. **Not** part of the review chain: Claude reviews every PR directly. Copilot Pro+ was dropped on 19 Dec 2026.
 
 ## GEMINI ULTRA — Librarian
 

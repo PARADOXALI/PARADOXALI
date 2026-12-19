@@ -21,4 +21,7 @@ One line per decision that changed the plan. Newest at the bottom. If it isn't h
 | 2026-12-16 | Mac mini named **Atom** (At). Quark = Stage 0 lab, Atom = Zero's server. One builder per machine. | docs/FLEET.md |
 | 2026-12-16 | **No builder bake-off. Codex is the builder on every machine** (Quark now, Atom later). Antigravity stays retired. Claude + Codex work through the repo: issue → branch → PR → Claude review → owner merges. | docs/AI-TEAM-WORKFLOWS.md |
 
+| 2026-12-19 | **Tool diet:** Slack dropped (the repo is the notice board); GitHub Pro and Copilot Pro+ dropped (public repo needs neither; Claude reviews PRs). Team = ChatGPT · Codex · Claude · Gemini. | docs/FLEET.md, docs/AI-TEAM-WORKFLOWS.md |
+| 2026-12-19 | **Pace rule:** nothing is due; one side quest per week, max; stop when it stops being interesting. The repo is the memory, so pausing costs nothing. | docs/WORKING-RULES.md |
+
 **Still the one open job:** Stage 0 on Quark → scoreboard #1 → Architect review. 🌊

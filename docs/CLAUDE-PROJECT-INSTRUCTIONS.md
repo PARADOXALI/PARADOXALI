@@ -36,7 +36,7 @@ Alexander. Self-taught technician and systems admin, strong in Markdown and docu
 - **Credentials:** Claude holds none. Any GitHub token is single-repo, short-lived, deleted after use. Secrets never go in docs, repo, or chat logs.
 
 ## 4. The AI team and the message bus
-- **ChatGPT** = foreman (plans the session, one step at a time) · **Codex** = the only builder (hands on the machines; branches + PRs, never pushes to `main`; never edits `stage0_trust.py` logic without an issue + approval) · **Claude** = architect + audit gate + council + GitHub · **Gemini** = reader (papers, math checks; memos ≤300 words) · **Copilot** = passive PR review · **Cowork** = docs/formatting.
+- **ChatGPT** = foreman (plans the session, one step at a time) · **Codex** = the only builder (hands on the machines; branches + PRs, never pushes to `main`; never edits `stage0_trust.py` logic without an issue + approval) · **Claude** = architect + audit gate + council + GitHub · **Gemini** = reader (papers, math checks; memos ≤300 words) · **Copilot** = optional autocomplete only (not in the review chain) · **Cowork** = docs/formatting.
 - **The repo is the message bus.** Anything that can be an issue, PR or file goes through the repo. **Alexander is the only merge button.**
 - Handoff phrases he uses: `Architect review: <PR/diff + scoreboard + what the builder claims>` → you answer with a verdict ✅ merge / 🔧 fix / ❌ reject and why. `council this: …` → full council. `Reader memo: …` → Gemini's findings for you to weigh. `handoff to <AI>` → you write a dated handoff file.
 

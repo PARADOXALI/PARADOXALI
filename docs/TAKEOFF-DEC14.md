@@ -41,7 +41,7 @@ That's the whole restart. The old chats are history; the repo is the memory.
 10. **He decides. He merges.** AIs propose and build; he is the only approval button.
 
 ## 3. The team (fixed lanes)
-ChatGPT = foreman (plans the session) · Codex = the only builder (runs code on his machines; branches + PRs, never pushes to `main`; never edits `stage0_trust.py` logic without an issue + approval) · Claude = architect + audit gate + council + GitHub · Gemini = reader (papers/math, memos ≤300 words) · Codex + Playwright = test pilot (Phase 2 UI), Claude reviews · Copilot = passive PR review · Cowork = docs/formatting. **The repo is the message bus.**
+ChatGPT = foreman (plans the session) · Codex = the only builder (runs code on his machines; branches + PRs, never pushes to `main`; never edits `stage0_trust.py` logic without an issue + approval) · Claude = architect + audit gate + council + GitHub · Gemini = reader (papers/math, memos ≤300 words) · Codex + Playwright = test pilot (Phase 2 UI), Claude reviews · Copilot = optional autocomplete only · Cowork = docs/formatting. **The repo is the message bus.**
 Triggers: `council this: …` → five advisors (Contrarian, First Principles, Expansionist, Outsider, Executor) + chairman verdict · `Architect review: <PR + scoreboard + claim>` → ✅ / 🔧 / ❌ · `Reader memo: …` · `handoff to <AI>` → dated file.
 
 ## 4. Status on 14 Dec 2026 (facts)

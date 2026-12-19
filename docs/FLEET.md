@@ -22,10 +22,10 @@ Governance: the architect proposes, the lab executes, the judge verifies, **the 
 | **Claude** | 📐 The Architect + Audit Gate | Designs vs. v4.2 spec; audits every diff + scoreboard; ✅ merge / 🔧 fix / ❌ reject | Rubber-stamps |
 | **Claude Code** | 🧪 The Lab Engineer | Runs Stage 0 on the ROG, fights CUDA, obeys `CLAUDE.md` | Edits benchmark logic without asking |
 | **Gemini Ultra** | 📚 The Librarian | Long-context reading: spec + papers, math-vs-literature checks | Builds |
-| **Copilot Pro+** | 🎧 The Co-pilot | Inline autocomplete, auto PR review | Takes charge |
+| **Copilot** (free tier, optional) | 🎧 The Co-pilot | Inline autocomplete if wanted; PR review is Claude's job | Takes charge |
 | **Cowork** | 🗂️ The Office | RESULTS.md formatting, issue writeups, digests, README polish | Lab work |
 
-**Memory line:** *ChatGPT plans, Codex builds (and films, in Phase 2), Claude judges, Gemini reads, Copilot whispers, Cowork files.*
+**Memory line:** *ChatGPT plans, Codex builds (and films, in Phase 2), Claude judges, Gemini reads, Cowork files. (Copilot optional.)*
 
 > **14 Dec 2026:** Antigravity retired (council). Its only job was Phase 2 test-piloting; Codex + Playwright take it, Claude reviews the screenshots. Fewer tools, no empty lane.
 
