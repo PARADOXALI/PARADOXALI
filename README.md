@@ -93,6 +93,7 @@ Output: an AUROC scoreboard + saved hidden states (`stage0_results/`) reusable f
 - [`docs/WORKING-RULES.md`](docs/WORKING-RULES.md) — how the owner works: one step at a time, never assume a step worked
 - [`docs/ZERO.md`](docs/ZERO.md) · [`docs/ZERO-IDENTITY.md`](docs/ZERO-IDENTITY.md) · [`docs/ZERO-FAMILY-WORKFLOWS.md`](docs/ZERO-FAMILY-WORKFLOWS.md) — the planned agent on top of the trust layer (not built)
 - [`docs/COUNCIL-AND-ZERO-EXPLAINED.md`](docs/COUNCIL-AND-ZERO-EXPLAINED.md) · [`docs/AI-TEAM-WORKFLOWS.md`](docs/AI-TEAM-WORKFLOWS.md) · [`docs/TAKEOFF.md`](docs/TAKEOFF.md) · [`docs/ISSUES.md`](docs/ISSUES.md) · [`docs/GITHUB-SETUP-GUIDE.md`](docs/GITHUB-SETUP-GUIDE.md)
+- [`docs/ASSIGNMENTS-DEC20.md`](docs/ASSIGNMENTS-DEC20.md) — current assignments per AI (paste-ready) · [`docs/HANDOFF-GEMINI-NOV14.md`](docs/HANDOFF-GEMINI-NOV14.md) — the reader's role brief
 - [`docs/DECISIONS.md`](docs/DECISIONS.md) — the decision log, one line per change of plan, chronological
 - [`docs/TAKEOFF-DEC14.md`](docs/TAKEOFF-DEC14.md) — **restart the project from zero with any AI in 15 minutes** · [`docs/CLAUDE-PROJECT-INSTRUCTIONS.md`](docs/CLAUDE-PROJECT-INSTRUCTIONS.md) — the architect's full brief, paste-ready
 - [`docs/TOTAL-HANDOFF.md`](docs/TOTAL-HANDOFF.md) — the full story Sep→Nov 2026: decisions, status, division of labor (history)
