@@ -26,4 +26,6 @@ One line per decision that changed the plan. Newest at the bottom. If it isn't h
 
 | 2026-12-19 | **Entropy leaves the fleet** (given to family). Nexus governs alone; vault redundancy = OneDrive. Retire from Intune/Entra and reset before handover. | docs/FLEET.md |
 
+| 2026-12-20 | **9000D build and NUC swarm dropped** (too heavy for spring 2027). One NUC 15 Plus stays parked, optional, unscheduled. Fleet = Quark · Atom · Quantum · Singularity · Paradox · Nexus. | docs/FLEET.md |
+
 **Still the one open job:** Stage 0 on Quark → scoreboard #1 → Architect review. 🌊

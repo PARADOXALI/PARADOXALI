@@ -41,14 +41,15 @@ Governance: the architect proposes, the lab executes, the judge verifies, **the 
 | **TUF-SI** 🥈 | *Singularity* | 32GB · RTX 4060 | **The Judge** — runs the 7B judge model; jury separate from witness | Full run (500 Q) |
 | **LOQ-PA** 🥉 | *Paradox* | 64GB · RTX 4050 | **The Cockpit** — your seat + reserve generator | NOW (as your chair) |
 | **Vivobook-NEX** 🎛️ | *Nexus* | Intune/Entra · **4TB NVMe** | **Command · Identity · Governance** — fleet admin, device management, tenant boss, master backup vault + maintenance hub. Keeps project code OFF itself (clean hands) | NOW (as admin) |
-| **NUC 15 Plus** 🧠 | *(1 of up to 7)* | Ultra 9 · 64GB · Hailo-8 · Samsung NVMe | **The Manager** — task queue, model/dataset cache for the whole fleet, results archive, always-on dashboard. (Hailo-8 = future vision side-quests, NOT LLM work) | Soon — start with the strongest one |
-| **Corsair 9000D build** 🏭 | *"the huge guy"* | Desktop, PCIe GPU(s) | **The Heavy Lab** — first desktop compute node; graduates the fleet beyond laptops | April |
+| **NUC 15 Plus** 🧠 | *(parked)* | Ultra 9 · 64GB · Hailo-8 · Samsung NVMe | **Optional, later** — if ever connected: task queue / cache. Atom covers the always-on role first. (Hailo-8 = vision only, NOT LLM work) | Not scheduled |
 
-**Memory line:** *Quantum works, Singularity judges, Paradox is your seat, Nexus governs + the OneDrive vault guards, the NUC bosses, the huge guy lands in April.*
+**Memory line:** *Quark measures, Atom will run Zero, Quantum works the big runs, Singularity judges, Paradox is your seat, Nexus governs, OneDrive guards.*
+
+> **20 Dec 2026:** the Corsair 9000D build and the NUC swarm are **off the plan** (owner's decision — too heavy for 2027 spring). One NUC stays parked as optional. Nothing on the road to Zero needed them.
 
 **Governance layer:** **Nexus** (4TB) is the governance machine — identity/admin, Intune, master backups mirrored to the **OneDrive vault**. It runs no project code (clean hands = trustworthy governance). *Entropy left the fleet on 19 Dec 2026 (given to family); the vault's redundancy is OneDrive, not a second PC.*
 
-**Phase 2 shift:** Quantum serves model + QSLP engine · Paradox runs Open WebUI, Codex films it (Playwright) · Mac mini / NUC host the always-on demo.
+**Phase 2 shift:** Quantum serves model + QSLP engine · Paradox runs Open WebUI, Codex films it (Playwright) · Atom hosts the always-on demo.
 
 ---
 
