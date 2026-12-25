@@ -29,6 +29,6 @@ One line per decision that changed the plan. Newest at the bottom. If it isn't h
 | 2026-12-20 | **9000D build and NUC swarm dropped** (too heavy for spring 2027). One NUC 15 Plus stays parked, optional, unscheduled. Fleet = Quark · Atom · Quantum · Singularity · Paradox · Nexus. | docs/FLEET.md |
 
 | 2026-12-24 | 8-port 2.5GbE switch bought; Atom gets wired when it arrives. Atom = the cluster master, from scoreboard #1 on. | docs/FLEET.md |
-| 2026-12-25 | **Equation takeoff written** (`EQUATION-TAKEOFF-DEC25.md`). No v4.3 exists; it is written after scoreboard #1 (draft on a branch allowed on request). "Omnelink" = v4.2. | docs/EQUATION-TAKEOFF-DEC25.md |
+| 2026-12-25 | **Equation takeoff written** (`EQUATION-TAKEOFF-DEC25.md`). No v4.3 exists; it is written after scoreboard #1 (draft on a branch allowed on request). v4.2 = the Zero Equation. | docs/EQUATION-TAKEOFF-DEC25.md |
 
 **Still the one open job:** Stage 0 on Quark → scoreboard #1 → Architect review. 🌊

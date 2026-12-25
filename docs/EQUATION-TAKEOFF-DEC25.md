@@ -119,7 +119,7 @@ Honest prior: the field says the probe wins "whether". The open bet is "how earl
 - **v4.0 (Sep 2026):** the original equations — BW memory, Tyler, velocity trigger, ITI gate, written before any council review.
 - **v4.1:** council pass per section — math corrected, citations attached, numerical-stability rules added.
 - **v4.2 (current):** exact closed forms (Ledoit-Wolf, Tyler ρ̂, coupled square-root iterations), **mean term added to the trigger** (full W₂²), Gaussian KL, conformal + MMD options, exact ITI constants, Section 7 module verdicts, Section 8 stability checklist, Section 9 complexity budget, Stage 0 recipe. Changelog in spec §10.
-- **"Omnelink" (Dec 2026):** the owner's name for the final-equation era; it is **v4.2**, not a separate equation. His five Omnelink-era documents (ERP-QSLP thesis summary, Mathematical Law v0.1, Relational Compression Theory v0.1, Thesis Manual) are inputs for the v4.3 pass, kept in the private vault.
+- **"Zero Equation" (Nov 2026):** the owner's name for the canonical v4.2 sheet — the one used to teach ChatGPT. Same equation, one name. His five December 2026 documents (ERP-QSLP thesis summary, Mathematical Law v0.1, Relational Compression Theory v0.1, Thesis Manual) are inputs for the v4.3 pass, kept in the private vault.
 - **v4.3 (future):** §4 above.
 
 ---
