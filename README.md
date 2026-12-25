@@ -84,6 +84,7 @@ Output: an AUROC scoreboard + saved hidden states (`stage0_results/`) reusable f
 
 ## Documentation
 
+- [`docs/EQUATION-TAKEOFF-DEC25.tex`](docs/EQUATION-TAKEOFF-DEC25.tex) — the same takeoff with the equations typeset (LaTeX source; `pdflatex` ×3)
 - [`docs/EQUATION-TAKEOFF-DEC25.md`](docs/EQUATION-TAKEOFF-DEC25.md) — **the engine from zero**: each part in plain words, what is measured (nothing yet), the three errata, what v4.3 will change, how it gets tested
 - [`docs/QSLP-v4.2-spec.md`](docs/QSLP-v4.2-spec.md) — the engine spec: exact equations, numerical-stability checklist, complexity budgets, and a five-perspective critique of every section
 - [`docs/DAY1-RUNBOOK.md`](docs/DAY1-RUNBOOK.md) — zero-to-scoreboard on Windows/WSL2

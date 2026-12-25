@@ -1,0 +1,330 @@
+% EQUATION TAKEOFF — the QSLP engine from zero (LaTeX edition)
+% Build: pdflatex EQUATION-TAKEOFF-DEC25.tex  (run twice for the table of contents and links)
+% Content mirrors docs/EQUATION-TAKEOFF-DEC25.md; the math is typeset here, not pasted as Unicode.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{0F3D5E}
+\definecolor{rule}{HTML}{C8CCD0}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\setlist{nosep,leftmargin=1.4em}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\logdet}{logdet}
+\DeclareMathOperator{\Quantile}{Quantile}
+\newcommand{\half}{\tfrac{1}{2}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\sqrtm}[1]{{#1}^{1/2}}
+\newcommand{\isqrtm}[1]{{#1}^{-1/2}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\status}{\textbf{THEORY. Zero runs.}}
+
+\title{\vspace{-14mm}\textbf{EQUATION TAKEOFF}\\[2pt]\large the QSLP engine from zero}
+\author{Claude (architect) \quad for \quad Alexander (owner, \texttt{@PARADOXALI})}
+\date{25 December 2026 \quad\textbar\quad engine version v4.2 \quad\textbar\quad status: \status}
+
+\begin{document}
+\maketitle
+\vspace{-6mm}
+
+\noindent\textbf{Purpose.} Everything anyone --- human or AI --- needs to pick up the math of PARADOXALI with no other context: what the equation is, what each part does in plain words, what is measured (nothing yet), what is wrong with it (three errata), what v4.3 will change, and how it gets tested. The prose version is \texttt{docs/EQUATION-TAKEOFF-DEC25.md}; the full specification is \texttt{docs/QSLP-v4.2-spec.md}. This file is the map, with the equations typeset.
+
+\medskip
+\noindent\textbf{Status line, always first.} \status{} v4.2 is the current and final-before-data version. ``Quantum'' is branding only --- it appears in no equation.
+
+\medskip
+\noindent\textbf{Rule Zero.} Nothing here is ``working'' until it beats two dumb baselines --- a \emph{linear probe} on mid-layer last-token hidden states and \emph{token entropy} --- on \emph{AUROC}, on a real model, on held-out data. Until then every line is theory.
+
+\tableofcontents
+
+%----------------------------------------------------------------------
+\section{The equation in one breath}
+
+QSLP watches a language model's \textbf{hidden states} while it writes, and raises a flag when the geometry of those states says \emph{``this answer is drifting away from what the model actually knows.''} Four parts, in order.
+
+\medskip
+\noindent
+\begin{tabularx}{\textwidth}{@{}c l Y Y@{}}
+\toprule
+\# & Part & One line & Core formula \\
+\midrule
+1 & \textbf{Memory} & a running ``shape'' of recent hidden states, updated along the curved geometry of covariance matrices &
+$M_{t+1} = \big((1-\alpha)I + \alpha T\big)\, M_t\, \big((1-\alpha)I + \alpha T\big)$ \\
+2 & \textbf{Estimator} & a robust way to compute that shape so a few wild tokens cannot hijack it &
+regularized Tyler fixed point, trace-normalized each iteration \\
+3 & \textbf{Trigger} & fire when the state distribution moves \emph{fast} between steps &
+$W_2^2(\mathcal N_{t-1},\mathcal N_t)$ velocity; fire at $\mu_V + 3\sigma_V$ or a conformal quantile \\
+4 & \textbf{Gate} & when fired, nudge the model along a learned ``truthful'' direction &
+$z_h \leftarrow z_h + \alpha\,\sigma_h\,\theta_h$ on the top-$K$ heads \\
+\bottomrule
+\end{tabularx}
+
+%----------------------------------------------------------------------
+\section{Each part, with its math and its plain-words meaning}
+
+\subsection[Memory --- Bures--Wasserstein geodesic EMA]{Memory --- Bures--Wasserstein geodesic EMA \hfill (spec \S1)}
+
+\textbf{What it stores:} a covariance matrix $M$ --- the \emph{shape} of the cloud of recent hidden states. Between two SPD matrices $M$ and $S$, the BW transport map and the geodesic EMA step with step size $0<\alpha<1$ are
+\begin{align}
+T &= \isqrtm{M}\,\big(\sqrtm{M}\, S\, \sqrtm{M}\big)^{1/2}\,\isqrtm{M}, \\
+M_{t+1} &= \big((1-\alpha)I + \alpha T\big)\, M_t\, \big((1-\alpha)I + \alpha T\big), \\
+M_{t+1} &= (1-\alpha)^2 M + \alpha^2 S + \alpha(1-\alpha)\big[(MS)^{1/2} + (SM)^{1/2}\big] \quad\text{(closed form)}.
+\end{align}
+A plain EMA of the mean vector $\mu_t$ runs alongside $M_t$ (the trigger needs it, \S\ref{sec:trigger}).
+
+\textbf{Why curved:} covariance matrices live on a curved surface (the SPD manifold). Averaging them in a straight line passes through shapes that are not valid covariances; the BW geodesic stays on the surface, so the memory is always a real covariance.
+
+\textbf{Known weakness (council):} every step needs a matrix square root; a near-singular $S$ turns the root into noise. \textbf{Shrinkage first is not optional} (\S\ref{sec:stability}).
+
+\textbf{At risk:} the Nov 2026 field review marked \S1--\S2 ``test once, cut if it loses'' --- a plain probe may make the memory unnecessary.
+
+\subsection[Estimator --- regularized Tyler]{Estimator --- regularized Tyler \hfill (spec \S2)}
+
+Hidden-state activations are heavy-tailed; plain covariance over-weights the outliers. Normalize each centered sample to the unit sphere, $s_i = x_i/\norm{x_i}_2$, and iterate (Chen--Wiesel--Hero 2011, Eq.~8--9) with shrinkage coefficient $\rho$:
+\begin{align}
+\tilde C_{k+1} &= (1-\rho)\,\frac{p}{n}\sum_{i=1}^{n} \frac{s_i s_i\T}{s_i\T C_k^{-1} s_i} + \rho I, \\
+C_{k+1} &= \tilde C_{k+1}\Big/\Big(\tr(\tilde C_{k+1})/p\Big) \quad\text{(trace normalization every iteration --- mandatory)}.
+\end{align}
+Closed-form plug-in shrinkage (their Eq.~13), with $\hat M$ any consistent trace-normalized covariance estimate, clipped to $(0,1)$:
+\begin{equation}
+\hat\rho = \frac{p^2 + \big(1-\tfrac{2}{p}\big)\tr(\hat M^2)}{\big(p^2 - np - 2n\big) + \big(n + 1 + \tfrac{2(n-1)}{p}\big)\tr(\hat M^2)}.
+\end{equation}
+\textbf{Guarantee:} for any $0<\rho<1$ the iteration converges to a unique limit from any positive-definite start, for all $n$ and $p$ (their Theorem~1). Stop when $\norm{C_{k+1}-C_k}_F < 10^{-6}$.
+
+\textbf{Plain words:} it looks at \emph{which way} points point, not \emph{how far}, so a few huge outliers cannot dominate.
+
+\textbf{Known weakness:} assumes elliptical data. If activations are multi-modal, Tyler gives a wrong ``center'' shape --- quietly.
+
+\subsection[Trigger --- latent divergence velocity + mean drift (the contender)]{Trigger --- latent divergence velocity + mean drift \hfill (spec \S3)}
+\label{sec:trigger}
+
+Covariance-only velocity (v4.1):
+\begin{align}
+V_t &= d_{BW}(M_t, M_{t-1})/\Delta t, \\
+d_{BW}^2(A,B) &= \tr A + \tr B - 2\,\tr\Big(\big(\sqrtm{A}\, B\, \sqrtm{A}\big)^{1/2}\Big).
+\end{align}
+\textbf{v4.2 upgrade --- track the mean.} Use the full 2-Wasserstein distance between Gaussians, so a cloud that \emph{moves} without changing \emph{shape} is still seen:
+\begin{equation}
+W_2^2(\mathcal N_0,\mathcal N_1) = \norm{\mu_0-\mu_1}^2 + \tr\Big(\Sigma_0 + \Sigma_1 - 2\big(\sqrtm{\Sigma_0}\,\Sigma_1\,\sqrtm{\Sigma_0}\big)^{1/2}\Big).
+\end{equation}
+Fire when $V_t > \mu_V + k\,\sigma_V$ with $k=3$, statistics over a sliding window $W=50$ --- or, better, a split-conformal threshold (\S\ref{sec:modules}). Cheap alternative, the exact Gaussian KL rate (use \texttt{slogdet} and Cholesky solves, never an explicit inverse):
+\begin{equation}
+\mathrm{KL}(\mathcal N_0\,\|\,\mathcal N_1) = \half\Big[\tr(\Sigma_1^{-1}\Sigma_0) + (\mu_1-\mu_0)\T\Sigma_1^{-1}(\mu_1-\mu_0) - d + \ln\frac{\det\Sigma_1}{\det\Sigma_0}\Big].
+\end{equation}
+\textbf{Plain words:} it watches how fast the model's ``mood'' changes. Small steady changes are fine; a sudden jump raises a flag.
+
+\textbf{Known weakness:} $3\sigma$ assumes stationary, roughly Gaussian velocities; bursty generation breaks that.
+
+\textbf{The open question the field raised (Nov--Dec 2026):} one 2025 paper found trajectory \emph{velocity} carried no class signal while \emph{direction} did; Aug 2026 work found \emph{temporal curvature} (direction consistency) and \emph{variance slope} (trend of the covariance trace) separate right from wrong. Stage 0/1 therefore measure velocity \emph{and} direction, curvature and variance slope, and let the data decide. Velocity is the contender, not the winner.
+
+\subsection[Gate --- ITI-style directional intervention]{Gate --- ITI-style directional intervention \hfill (spec \S4)}
+
+Once triggered, add a small push along a learned ``truthful'' direction to the top-$K$ attention heads, every generated token (Li et al., NeurIPS 2023):
+\begin{align}
+z_h &\leftarrow z_h + \alpha\,\sigma_h\,\theta_h \quad\text{(additive form; used)}, \\
+z_h &\leftarrow z_h - \beta\,\langle z_h, u_h\rangle\, u_h \quad\text{(ablation form)}, \\
+h &\leftarrow U\big[\Gamma \odot (U\T h)\big] + (I - UU\T)\,h \quad\text{(option B: subspace gate)}.
+\end{align}
+$\theta_h$ is the \emph{mass-mean shift} (mean of truthful activations minus mean of false ones), per head; heads are ranked by a per-head logistic probe; $K\approx 48$ ($\approx 4.7\%$ of heads), $\alpha\approx 15$ in units of $\sigma_h$.
+
+\textbf{Known cost (documented in the ITI paper):} truthfulness trades against helpfulness; too much $\alpha$ makes the model evasive. Tune against a helpfulness metric, not truthfulness alone. \textbf{The gate is Phase 2} --- nothing steers until detection is measured.
+
+\subsection[Scale rules]{Scale rules \hfill (spec \S5)}
+
+Mid layers only (middle third; EigenScore uses $\lfloor L/2\rfloor$). Oja streaming PCA keeps a top-$k$ subspace $Q\in\mathbb R^{d\times k}$ instead of the full $d\times d$ covariance:
+\begin{equation}
+Q \leftarrow Q + \eta\,(x x\T Q), \qquad\text{then QR-orthonormalize},\qquad \text{cost } O(dk)\text{ per step}.
+\end{equation}
+For $K$ sampled generations use the \textbf{$K\times K$ Gram trick}: $O(K^2 d + K^3)$ instead of $O(d^3)$. Ledoit--Wolf whenever a full covariance is needed. Rule of thumb: nothing $O(d^3)$ per token; pay it only at trigger checkpoints.
+
+\subsection[Numerical stability]{Numerical stability \hfill (spec \S8)}
+\label{sec:stability}
+
+\begin{enumerate}
+\item \textbf{float64} for all covariance math (on Apple Silicon this runs on CPU --- fine for Stage~0).
+\item \textbf{Symmetrize} after every operation: $A \leftarrow (A + A\T)/2$.
+\item \textbf{Eigenvalue clipping:} $\lambda_i \leftarrow \max(\lambda_i, \varepsilon)$, $\varepsilon\approx 10^{-8}$.
+\item \textbf{Shrinkage before any square root} (Ledoit--Wolf): $\hat\Sigma = (1-\rho)S + \rho\,\dfrac{\tr S}{p}\,I$.
+\item \textbf{Coupled square-root iterations}, never plain Newton. Condition number small $\to$ coupled Newton--Schulz ($Y_0 = A/\norm{A}$, $Z_0 = I$):
+\begin{equation}
+Y_{k+1} = \half\, Y_k\,(3I - Z_k Y_k), \qquad Z_{k+1} = \half\,(3I - Z_k Y_k)\, Z_k, \qquad Y_k\to\sqrtm{A},\; Z_k\to\isqrtm{A}.
+\end{equation}
+$\kappa \gtrsim 50$ $\to$ coupled Denman--Beavers ($Y_0 = A$, $Z_0 = I$):
+\begin{equation}
+Y_{k+1} = \half\,(Y_k + Z_k^{-1}), \qquad Z_{k+1} = \half\,(Z_k + Y_k^{-1}).
+\end{equation}
+Worse $\to$ Log-Euclidean (exp/log via eigendecomposition).
+\item \textbf{Never an explicit inverse:} Cholesky solves and \texttt{slogdet} for KL, $W_2$ and Mahalanobis terms.
+\end{enumerate}
+
+\subsection[Optional modules, with verdicts]{Optional modules, with verdicts \hfill (spec \S7)}
+\label{sec:modules}
+
+\begin{itemize}
+\item \textbf{Split-conformal abstention --- INCLUDE.} Calibration scores $\{s_1,\dots,s_n\}$, target miscoverage $\alpha$:
+\begin{equation}
+\hat q = \Quantile\!\Big(\{s_i\},\ \tfrac{\lceil (n+1)(1-\alpha)\rceil}{n}\Big), \qquad \mathbb P\big(s_{n+1}\le \hat q\big)\ \ge\ 1-\alpha \ \text{ under exchangeability.}
+\end{equation}
+Turns ``fire at 3 sigma'' into ``fire with a calibrated false-alarm rate.''
+\item \textbf{EigenScore / INSIDE --- INCLUDE} (the multi-sample companion). With $Z = [z_1 \cdots z_K]\in\mathbb R^{d\times K}$ and centering matrix $J_d = I_d - \tfrac{1}{d}\mathbf 1\mathbf 1\T$:
+\begin{equation}
+E = \frac{1}{K}\,\logdet\big(\Sigma + \alpha I_K\big), \qquad \Sigma = Z\T J_d Z, \qquad \alpha = 0.001,\ K\approx 10.
+\end{equation}
+Low consistency across the $K$ answers $\Rightarrow$ likely hallucination. Shares the Gram-trick math with the scale rules.
+\item \textbf{MMD kernel two-sample test --- INCLUDE} (nonparametric trigger):
+\begin{equation}
+\mathrm{MMD}^2_u = \frac{1}{m(m-1)}\sum_{i\ne j} k(x_i,x_j) + \frac{1}{n(n-1)}\sum_{i\ne j} k(y_i,y_j) - \frac{2}{mn}\sum_{i,j} k(x_i,y_j),
+\end{equation}
+threshold from a permutation bootstrap.
+\item \textbf{Semantic Entropy Probes --- INCLUDE} (cheap single-pass score, strong OOD). \textbf{Lookback Lens} --- RAG only. \textbf{HaloScope, NL-ITI/TruthX} --- optional. \textbf{SAE features} --- exclude for now.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\section{The baselines --- the bar}
+
+Stage 0 measures these \emph{first}; they are the thing to beat.
+\begin{itemize}
+\item \textbf{Linear probe:} L2-regularized logistic regression on the mid-layer last-token hidden state, predicting the correctness label; 5-fold cross-validation; AUROC on held-out folds.
+\item \textbf{Token predictive entropy:} for token $t$ with vocabulary distribution $p_t$,
+\begin{equation}
+H_t = -\sum_{v} p_t(v)\,\log p_t(v), \qquad \text{sequence score = mean or last-token } H_t.
+\end{equation}
+\item \textbf{Length-normalized log-prob / perplexity:}
+\begin{equation}
+\mathrm{LN} = \frac{1}{T}\sum_{t=1}^{T}\log p\big(y_t \mid y_{<t}\big), \qquad \mathrm{PPL} = \exp(-\mathrm{LN}).
+\end{equation}
+\end{itemize}
+\textbf{Pass condition:} QSLP's chosen score beats \emph{both} the probe and entropy/perplexity on AUROC, on held-out data, on a real model. Otherwise the status stays THEORY.
+
+%----------------------------------------------------------------------
+\section{What is measured vs.\ what is theory (25 Dec 2026)}
+
+\begin{tabularx}{\textwidth}{@{}Y l@{}}
+\toprule
+Thing & Status \\
+\midrule
+Linear probe baseline (5-fold logistic regression) & implemented in \texttt{stage0\_trust.py}, \textbf{not yet run} \\
+Token entropy + NLL baselines & implemented, not yet run \\
+EigenScore contender (\texttt{--k-samples N}) & implemented, not yet run \\
+\S1 BW memory $\cdot$ \S2 Tyler $\cdot$ \S3 $W_2$ velocity $\cdot$ \S4 ITI gate & \textbf{specified only --- never run on a real model} \\
+Any AUROC number attributed to PARADOXALI & \textbf{none exists} \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\noindent The field's numbers, for scale only: linear probe $\approx 0.90$--$1.00$ AUROC on paired true/false sets, $\approx 0.75$--$0.89$ on live-generation TriviaQA with LLM-judge labels; EigenScore $0.76$--$0.83$ on LLaMA-7B QA sets; EigenTrack $0.82$--$0.94$; observer probes $0.879$--$0.894$ across six generators (Oct 2026). All benchmark- and model-specific. Re-measure everything.
+
+%----------------------------------------------------------------------
+\section{The three known errata (fix in v4.3, not before)}
+
+\begin{enumerate}
+\item \textbf{\S1 label.} The $\alpha=\half$ midpoint is labelled ``$M \# S$'' (the affine-invariant geometric mean). The formula actually written is the \textbf{Bures--Wasserstein mean}
+\begin{equation}
+\tfrac{1}{4}\big(A + B + (AB)^{1/2} + (BA)^{1/2}\big).
+\end{equation}
+The math is right; the name is wrong. Relabel.
+\item \textbf{Mid-layer index.} Harness and spec disagree by one on which layer is ``the middle'' ($\lfloor L/2\rfloor$ vs.\ the block numbering). Pick one as canonical, fix the other, say so in both.
+\item \textbf{Ollama exposes no hidden states.} The spec assumes the detector reads the generator's internals; through Ollama that is impossible. Two routes: run the model through \texttt{transformers}/vLLM (Stage~0 does), \textbf{or} an \textbf{observer model} that reads the \emph{text} with its own hidden states --- validated by two Oct 2026 papers. Decision pending (council item~B).
+\end{enumerate}
+
+%----------------------------------------------------------------------
+\section{What v4.3 will be --- and when}
+
+\textbf{When:} after scoreboard~\#1 exists. Not before. A spec rewritten without data is theory on theory; Rule Zero forbids it. (A \emph{draft} on a branch, marked unvalidated, is allowed if the owner asks.)
+
+\textbf{What it will contain:}
+\begin{enumerate}
+\item The three errata fixed.
+\item \textbf{Observer-first architecture.} Zero ships as an observer (``after'' mode); self-probe (``live'' mode) is Phase~2. The trigger math is unchanged --- it runs on the observer's states when the generator's are unavailable.
+\item \textbf{A trigger family, not a single trigger.} With displacement $\Delta_t = \mu_t - \mu_{t-1}$:
+\begin{align}
+\text{velocity} &\quad V_t = W_2(\mathcal N_{t-1},\mathcal N_t)/\Delta t, \\
+\text{direction consistency} &\quad c_t = \frac{\langle \Delta_t, \Delta_{t-1}\rangle}{\norm{\Delta_t}\,\norm{\Delta_{t-1}}}, \\
+\text{temporal curvature} &\quad \kappa_t = \norm{\Delta_t - \Delta_{t-1}}\big/\norm{\Delta_t}, \\
+\text{variance slope} &\quad v_t = \frac{d}{dt}\tr M_t \quad\text{(trend of the covariance trace)}.
+\end{align}
+Stage~1 measures all four; the spec keeps the ones that earn their place.
+\item \textbf{A new metric: lead time} --- how many tokens \emph{before} the first wrong token the flag fires. AUROC answers ``whether''; lead time answers ``how early''. This is the one thing probes do not give and geometry might.
+\item \textbf{Calibration as the promise.} Green means ``no warning signs; $\ge 95\%$ on the calibration set'' --- never ``true''. Conformal thresholds move from footnote to front page.
+\item \textbf{Every scoreboard reports catches and false alarms}, with the label source in its title.
+\end{enumerate}
+
+%----------------------------------------------------------------------
+\section{How it gets tested --- the chronology}
+
+\begin{enumerate}
+\item \textbf{Stage 0 (now, on Quark --- MacBook Pro M4 Pro).} \texttt{stage0\_trust.py --k-samples 5}: Qwen2.5-1.5B-Instruct, 100 TriviaQA questions, greedy generation, mid-layer last-token hidden states saved, alias-match labels $\to$ AUROC for \textbf{probe $\cdot$ entropy $\cdot$ NLL $\cdot$ EigenScore}. Output: the first scoreboard. Issues \#1, \#2.
+\item \textbf{Architect review} of scoreboard~\#1: are the baselines sane? Does the saved-state file allow offline experiments? Nothing else is judged yet.
+\item \textbf{Stage 1 (Quark, then Quantum/CUDA).} 500 questions, LLM-judge labels (Singularity runs the judge), the four trigger signals + lead time, computed offline from saved states. QSLP's chosen score vs.\ the probe and entropy --- on held-out data.
+\item \textbf{Verdict.} Beats both $\to$ the engine is real, v4.3 becomes the spec, the light gets wired. Loses $\to$ the engine is cut to whatever survived (possibly just ``a probe + conformal + lead time''), and \textbf{the light still ships on the probe} --- the product never depended on the equation winning.
+\end{enumerate}
+
+%----------------------------------------------------------------------
+\section{The decision tree after scoreboard \#1}
+
+\begin{itemize}
+\item \textbf{Probe $\ge$ everything} (most likely, per the field): \S1--\S2 memory is cut; keep the probe, conformal thresholds, lead-time measurement, observer architecture. The equation's survivor is the \emph{trigger idea} measured as lead time, not the covariance memory.
+\item \textbf{EigenScore $>$ probe:} multi-sample consistency earns a place; the Gram-trick path becomes core; still test the trigger family in Stage~1.
+\item \textbf{A trigger signal gives lead time the probe cannot:} the one outcome where the geometry justifies itself --- the light turns \emph{before} the wrong token, not after.
+\end{itemize}
+Honest prior: the field says the probe wins ``whether''. The open bet is ``how early''. That bet is what v4.3 is for.
+
+%----------------------------------------------------------------------
+\section{Lineage}
+
+\begin{itemize}
+\item \textbf{v4.0 (Sep 2026):} the original equations --- BW memory, Tyler, velocity trigger, ITI gate --- written before any council review.
+\item \textbf{v4.1:} council pass per section --- math corrected, citations attached, numerical-stability rules added.
+\item \textbf{v4.2 (current):} exact closed forms (Ledoit--Wolf, Tyler $\hat\rho$, coupled square-root iterations), \textbf{mean term added to the trigger} (full $W_2^2$), Gaussian KL, conformal + MMD options, exact ITI constants, module verdicts, stability checklist, complexity budget, Stage~0 recipe.
+\item \textbf{``Omnelink'' (Dec 2026):} the owner's name for the final-equation era; it \emph{is} v4.2, not a separate equation. The five Omnelink-era documents are inputs for the v4.3 pass, kept in the private vault.
+\item \textbf{v4.3 (future):} see above.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\section{Glossary --- stupid-simple}
+
+\begin{description}[style=nextline,leftmargin=0pt,itemsep=1pt]
+\item[Hidden state] the model's internal vector for a token at one layer ($\approx$1{,}500--4{,}000 numbers). The thing we read.
+\item[Mid layer, last token] the layer in the middle of the stack, the vector for the newest token. Where truth/uncertainty signal concentrates.
+\item[Covariance ($M$, $S$)] a square table describing how the hidden states spread --- the cloud's \emph{shape}.
+\item[SPD / manifold] covariances must be symmetric positive-definite; the set of them is a curved space, so averaging needs geodesics, not straight lines.
+\item[Bures--Wasserstein distance] the natural distance between two covariance shapes; $W_2$ adds the distance between the two cloud centers.
+\item[Tyler estimator] a covariance that looks only at directions, immune to a few huge outliers.
+\item[Shrinkage (Ledoit--Wolf)] blending a noisy covariance toward the identity so it is well-conditioned; mandatory before any square root.
+\item[Trigger / velocity] how fast the cloud moved between two steps; a jump = flag.
+\item[Direction, curvature, variance slope] which way the cloud moves, whether it keeps moving the same way, and whether its spread is growing --- the signals the field says matter.
+\item[Lead time] tokens between the flag and the first wrong token. Early = useful.
+\item[Linear probe] a logistic regression on the hidden state that predicts right/wrong. The bar. Embarrassingly strong.
+\item[Token entropy / NLL] how unsure the model's next-token distribution is. The other bar.
+\item[AUROC] $0.5$ = coin flip, $1.0$ = perfect ranking of right vs.\ wrong. The only currency.
+\item[EigenScore] log-determinant of the covariance of $K$ sampled answers' embeddings --- low consistency = likely hallucination.
+\item[ITI gate] a learned push toward ``truthful'' on a few attention heads at inference time. Phase~2.
+\item[Observer model] a second, small model that reads the \emph{text} and uses its own hidden states to judge it. Works with Ollama and closed APIs.
+\item[Conformal threshold] a cutoff chosen so the false-alarm rate is guaranteed on exchangeable data. Replaces ``3 sigma''.
+\item[MPS] Apple's GPU backend for PyTorch. Runs Stage~0 on Quark; no float64 on GPU (covariance math goes to CPU).
+\end{description}
+
+%----------------------------------------------------------------------
+\section{Hand this to any AI --- the one-paragraph brief}
+
+\begin{quote}
+PARADOXALI's engine (QSLP v4.2) reads a local LLM's mid-layer hidden states and flags answers whose state geometry drifts: a Bures--Wasserstein running covariance (memory), a regularized Tyler estimate (robust shape), a 2-Wasserstein velocity trigger with a conformal threshold (alarm), and an ITI-style gate (steer). Status is THEORY --- zero runs. Rule Zero: it counts only if it beats a linear probe and token entropy on AUROC on a real model. Stage 0 (on a MacBook, \texttt{stage0\_trust.py}) measures the baselines and EigenScore first. Three errata are known and will be fixed in v4.3 after the first scoreboard, together with an observer-first architecture, a trigger family (velocity, direction, curvature, variance slope) and a new metric, lead time. Never attribute an AUROC number to PARADOXALI before a run exists; never put ``quantum'' in an equation.
+\end{quote}
+
+\end{document}
